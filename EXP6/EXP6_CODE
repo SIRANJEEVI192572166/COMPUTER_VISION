@@ -1,0 +1,32 @@
+import cv2
+import matplotlib.pyplot as plt
+
+# Read image
+img = cv2.imread("input.jpg")
+
+if img is None:
+    print("Image not found")
+else:
+    # Separate RGB channels
+    blue, green, red = cv2.split(img)
+
+    # Display channels
+    cv2.imshow("Red Channel", red)
+    cv2.imshow("Green Channel", green)
+    cv2.imshow("Blue Channel", blue)
+
+    # Plot histograms
+    plt.hist(red.ravel(), 256, [0, 256], color='red')
+    plt.title("Red Histogram")
+    plt.show()
+
+    plt.hist(green.ravel(), 256, [0, 256], color='green')
+    plt.title("Green Histogram")
+    plt.show()
+
+    plt.hist(blue.ravel(), 256, [0, 256], color='blue')
+    plt.title("Blue Histogram")
+    plt.show()
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
