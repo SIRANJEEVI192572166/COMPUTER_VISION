@@ -1,0 +1,27 @@
+import cv2
+
+# Read input image
+img = cv2.imread("input2.jpg")
+
+if img is None:
+    print("Image not found")
+else:
+    # Select ROI
+    roi = cv2.selectROI("Select Region", img)
+
+    x, y, w, h = roi
+
+    # Copy selected region
+    cropped = img[y:y+h, x:x+w].copy()
+
+    # Paste at another location
+    img[0:h, 0:w] = cropped
+
+    # Display output
+    cv2.imshow("ROI Output", img)
+
+    # Save output
+    cv2.imwrite("roi_output.jpg", img)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
