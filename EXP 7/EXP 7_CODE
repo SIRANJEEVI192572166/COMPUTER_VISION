@@ -1,0 +1,28 @@
+import cv2
+
+# Read input image
+img = cv2.imread("input.jpg")
+
+if img is None:
+    print("Image not found")
+else:
+    # Get original dimensions
+    h, w = img.shape[:2]
+
+    # Resize to half size
+    half = cv2.resize(img, (w//2, h//2))
+
+    # Resize to double size
+    double = cv2.resize(img, (w*2, h*2))
+
+    # Display images
+    cv2.imshow("Original Image", img)
+    cv2.imshow("Half Size", half)
+    cv2.imshow("Double Size", double)
+
+    # Save images
+    cv2.imwrite("half.jpg", half)
+    cv2.imwrite("double.jpg", double)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
