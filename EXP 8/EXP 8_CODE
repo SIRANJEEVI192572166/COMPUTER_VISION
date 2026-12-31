@@ -1,0 +1,24 @@
+import cv2
+
+# Read input image
+img = cv2.imread("input.jpg")
+
+if img is None:
+    print("Image not found")
+else:
+    # Rotate image by 180 degrees
+    rotated = cv2.rotate(img, cv2.ROTATE_180)
+
+    # Display images
+    cv2.imshow("Original Image", img)
+    cv2.imshow("Rotated Image", rotated)
+
+    # Check dimensions
+    print("Original Dimensions:", img.shape)
+    print("Rotated Dimensions:", rotated.shape)
+
+    # Save output
+    cv2.imwrite("rotated180.jpg", rotated)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
